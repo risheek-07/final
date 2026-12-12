@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --color-custard: #FAF2D6;
+  --color-custard-deep: #F2E4B7;
+  --color-custard-card: #FFF9E6;
+  --color-sage: #5A7865;
+  --color-sage-dark: #3D5547;
+  --color-sage-light: #D5E2DA;
+  --color-bloodstone: #7A1C1C;
+  --color-bloodstone-bright: #992424;
+  --color-bloodstone-deep: #561111;
+  --font-display: "Bricolage Grotesque", Georgia, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+:root {
+  --custard: #FAF2D6;
+  --custard-deep: #F2E4B7;
+  --sage: #5A7865;
+  --sage-dark: #3D5547;
+  --bloodstone: #7A1C1C;
+  --bloodstone-bright: #992424;
+}
+
+body {
+  background-color: var(--custard);
+  color: var(--sage-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Cursor-tracking button shine + smooth fade-out */
+.shine-btn {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --shine-opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background-color 0.3s ease;
+}
+
+.shine-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    130px circle at var(--mx) var(--my),
+    rgba(250, 242, 214, 0.42),
+    rgba(250, 242, 214, 0.12) 45%,
+    transparent 75%
+  );
+  opacity: var(--shine-opacity);
+  transition: opacity 0.65s ease-out;
+}
+
+.shine-btn:hover {
+  transform: translateY(-2px);
+}
+
+.shine-btn:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Tab & View Transitions: Slide-off / Fade-out & Pop-in */
+@keyframes tabPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.98);
+  }
+}
+
+.tab-enter {
+  animation: tabPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-exit {
+  animation: tabSlideOut 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+/* Card pop-up stagger */
+@keyframes cardPopUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-pop {
+  animation: cardPopUp 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Cute Civic Hazard Animations */
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sparkFlash {
+  0%, 100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+  65% { opacity: 0.4; transform: scale(0.95) rotate(-8deg); }
+}
+
+@keyframes wireSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-34px); opacity: 0.2; }
+  50% { transform: translateY(34px); opacity: 0.95; }
+  100% { transform: translateY(-34px); opacity: 0.2; }
+}
+
+@keyframes rippleExpand {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes waveShift {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+
+.anim-bob { animation: floatBob 3.2s ease-in-out infinite; }
+.anim-spark { transform-origin: center; animation: sparkFlash 1.5s ease-in-out infinite; }
+.anim-wire { transform-origin: top center; animation: wireSway 2.8s ease-in-out infinite; }
+.anim-scan { animation: scanSweep 2.6s ease-in-out infinite; }
+.anim-ripple { transform-origin: center; animation: rippleExpand 2.4s ease-out infinite; }
+.anim-wave { animation: waveShift 2.5s ease-in-out infinite; }
+
+
+/* ==========================================================
+   LIVE AMBIENT HAZARD SIMULATION (2s Cut/Drop + Subtle Swing)
+   ========================================================== */
+
+/* Wire cut & drop in 2s (0% -> 22% of 9s cycle), then gentle pendulum swing */
+@keyframes wireCutDropAndSwing {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  8% {
+    /* Snap tension */
+    transform: rotate(2deg) translateY(-1px);
+  }
+  22% {
+    /* Dropped down at 2.0s */
+    transform: rotate(26deg) translateY(14px);
+  }
+  32% {
+    transform: rotate(17deg) translateY(11px);
+  }
+  44% {
+    transform: rotate(24deg) translateY(13px);
+  }
+  58% {
+    transform: rotate(19deg) translateY(12px);
+  }
+  72% {
+    transform: rotate(23deg) translateY(13px);
+  }
+  86% {
+    transform: rotate(20deg) translateY(12px);
+  }
+  100% {
+    transform: rotate(22deg) translateY(13px);
+  }
+}
+
+/* Continuous live sparks bursting at cut point & following wire tip */
+@keyframes wireSparkTip {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(0deg);
+  }
+  20% {
+    opacity: 0.35;
+    transform: scale(0.75) rotate(22deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.3) rotate(-18deg);
+  }
+  70% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(14deg);
+  }
+}
+
+@keyframes sparkParticleDrop1 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  12% { opacity: 1; transform: translate(-4px, 6px) scale(1.1); }
+  35% { opacity: 0.85; transform: translate(-10px, 24px) scale(0.8); }
+  55% { opacity: 0; transform: translate(-14px, 42px) scale(0.3); }
+  100% { opacity: 0; transform: translate(-14px, 42px) scale(0.3); }
+}
+
+@keyframes sparkParticleDrop2 {
+  0%, 15% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  28% { opacity: 1; transform: translate(6px, 8px) scale(1.15); }
+  52% { opacity: 0.8; transform: translate(11px, 28px) scale(0.75); }
+  75% { opacity: 0; transform: translate(15px, 46px) scale(0.3); }
+  100% { opacity: 0; transform: translate(15px, 46px) scale(0.3); }
+}
+
+@keyframes sparkParticleDrop3 {
+  0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  54% { opacity: 1; transform: translate(-2px, 7px) scale(1.05); }
+  78% { opacity: 0.75; transform: translate(-6px, 26px) scale(0.7); }
+  98% { opacity: 0; transform: translate(-9px, 44px) scale(0.3); }
+  100% { opacity: 0; transform: translate(-9px, 44px) scale(0.3); }
+}
+
+/* Half-visible tree bends/cuts in 2s, then swings very subtly near the edge */
+@keyframes treeCutBendAndSubtleSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+  9% {
+    /* Crack / cut jolt */
+    transform: rotate(3deg);
+  }
+  22% {
+    /* Bent / cut over by 2.0s */
+    transform: rotate(22deg);
+  }
+  38% {
+    transform: rotate(19.5deg);
+  }
+  56% {
+    transform: rotate(21.5deg);
+  }
+  76% {
+    transform: rotate(20deg);
+  }
+  100% {
+    transform: rotate(21deg);
+  }
+}
+
+.anim-live-wire-drop {
+  transform-box: fill-box;
+  transform-origin: 0% 0%;
+  animation: wireCutDropAndSwing 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-live-spark-tip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wireSparkTip 0.65s ease-in-out infinite;
+}
+
+.anim-spark-p1 {
+  animation: sparkParticleDrop1 1.4s ease-out infinite;
+}
+
+.anim-spark-p2 {
+  animation: sparkParticleDrop2 1.6s ease-out infinite;
+}
+
+.anim-spark-p3 {
+  animation: sparkParticleDrop3 1.5s ease-out infinite;
+}
+
+.anim-live-tree-cut {
+  transform-box: fill-box;
+  transform-origin: 35% 92%;
+  animation: treeCutBendAndSubtleSwing 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
